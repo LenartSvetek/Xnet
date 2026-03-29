@@ -1,0 +1,91 @@
+body {
+    background-color: #181818;
+    margin: 0;
+    color: white;
+}
+
+main {
+    max-width: 1200px;
+    margin: 0px auto;
+}
+
+h1 {
+    text-align: center;
+
+    margin: 0px;
+    padding-top: 25px;
+}
+
+h2 {
+    text-align: center;
+    
+    margin: 0px;
+    padding-top: 25px;
+}
+
+.gametable {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+    gap: 5px;
+
+    max-width: 340px;
+    margin: 0px auto;
+
+    padding-top: 25px;
+
+    > div {
+        box-sizing: border-box;
+
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 64px;
+        height: 64px;
+
+        font-size: 2rem;
+        text-transform: uppercase;
+
+        text-align: center;
+
+        border: 2px solid lightgrey;
+
+        &:empty {
+            border: 2px solid grey;
+        }
+
+        &:not(:empty):has(~ div:empty) {
+            animation: bounce 0.25s;
+        }
+
+        &.correct {
+            background-color: green;
+        }
+
+        &.missplaced {
+            background-color: orange;
+        }
+    }
+}
+
+@keyframes bounce {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.075);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.keyboardcontainer {
+    height: 120px;
+    max-width: 340px;
+    margin: 0px auto;
+    margin-top: 25px;
+}
+
+
+
