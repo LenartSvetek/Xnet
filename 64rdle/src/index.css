@@ -23,15 +23,29 @@ h2 {
     padding-top: 25px;
 }
 
+
 .gametable {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-wrap: wrap;
+
     gap: 5px;
 
-    max-width: 340px;
-    margin: 0px auto;
+    max-height: calc(100vh - 62px - 120px - 50px);
 
-    padding-top: 25px;
+    overflow: auto;
+
+    margin-top: 25px;
+}
+
+.game {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+    gap: 0px;
+
+    max-width: 340px;
+
 
     > div {
         box-sizing: border-box;
@@ -40,10 +54,10 @@ h2 {
         align-items: center;
         justify-content: center;
 
-        width: 64px;
-        height: 64px;
+        width: 28px;
+        height: 28px;
 
-        font-size: 2rem;
+        font-size: 100%;
         text-transform: uppercase;
 
         text-align: center;
